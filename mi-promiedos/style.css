@@ -1,0 +1,134 @@
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#contenedor-real {
+    max-width: 600px;
+    margin: 20px auto;
+    border: 1px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tarjeta-partido {
+    display: flex;
+    align-items: center;
+    background-color: #1e1e1e;
+    padding: 10px;
+    border-bottom: 1px solid #333;
+    transition: background 0.3s;
+}
+
+.tarjeta-partido:hover {
+    background-color: #252525;
+}
+
+.info-tiempo {
+    width: 40px;
+    color: #ffcc00; /* Amarillo Promiedos */
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.equipo {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+}
+
+.equipo.local { justify-content: flex-end; text-align: right; }
+.equipo.visitante { justify-content: flex-start; text-align: left; }
+
+.resultado {
+    width: 80px;
+    text-align: center;
+    background-color: #000;
+    margin: 0 10px;
+    padding: 5px;
+    border-radius: 4px;
+    font-weight: bold;
+    color: #fff;
+    border: 1px solid #ffcc00;
+}
+
+img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain; /* Para que el escudo no se deforme */
+}
+.header-liga {
+    background-color: #2c3e50; /* Un azul grisáceo oscuro */
+    color: #ffcc00; /* Texto amarillo */
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 2px solid #1a1a1a;
+}
+
+.header-liga img {
+    width: 20px;
+    height: 20px;
+    filter: brightness(1.2); /* Para que los logos de las ligas resalten */
+}
+
+/* Ajuste para que las tarjetas no tengan borde redondeado arriba si hay header */
+.tarjeta-partido {
+    border-radius: 0; 
+    border-bottom: 1px solid #333;
+}
+/* Esto hace que el tiempo "palpite" suavemente */
+.info-tiempo {
+    animation: palpito 2s infinite;
+}
+
+@keyframes palpito {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+.modal {
+    display: none; /* Escondido por defecto */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    z-index: 1000;
+}
+
+.contenido-modal {
+    background-color: #1e1e1e;
+    margin: 10% auto;
+    padding: 20px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 10px;
+    border: 1px solid #ffcc00;
+}
+
+.cerrar {
+    float: right;
+    font-size: 28px;
+    cursor: pointer;
+    color: #ffcc00;
+}
+
+.lista-jugadores {
+    display: flex;
+    justify-content: space-around;
+}
+
+.columna-equipo {
+    width: 45%;
+}
+
+.jugador-item {
+    font-size: 14px;
+    padding: 3px 0;
+    border-bottom: 1px solid #333;
+}
